@@ -1,0 +1,25 @@
+plugins {
+    id 'java'
+}
+
+group = project.mod_group_id
+version = project.mod_version
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    withSourcesJar()
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Add NeoForge / Minecraft dependencies for your target version here.
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
